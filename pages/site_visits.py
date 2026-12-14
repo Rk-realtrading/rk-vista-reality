@@ -201,3 +201,6 @@ def render():
                         "feedback": init_notes.strip()
                     })
                     st.success(f"✅ Site Visit **{vis_code}** ({c_row['customer_name']} -> {p_row['project_name']} on {v_date.strftime('%Y-%m-%d')} at {v_time}) schedule ho gayi hai!")
+
+if __name__ == "__main__":
+    render()

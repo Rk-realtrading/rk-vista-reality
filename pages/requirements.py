@@ -156,3 +156,6 @@ def render():
                             "notes": req_notes.strip()
                         })
                         st.success(f"✅ Requirement **{new_req}** ({req_bhk} {req_type} in {req_loc}, {b_disp}) save ho gayi hai!")
+
+if __name__ == "__main__":
+    render()

@@ -232,3 +232,6 @@ def render():
             delete_property(selected_code)
             st.success(f"Property {selected_code} delete kar di gayi hai.")
             st.rerun()
+
+if __name__ == "__main__":
+    render()

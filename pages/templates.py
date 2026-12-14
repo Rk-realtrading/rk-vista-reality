@@ -169,3 +169,6 @@ def render():
                     code = add_template(new_t_name.strip(), new_t_cat, new_t_body.strip())
                     st.success(f"✅ Naya template **{code} - {new_t_name}** save ho gaya hai!")
                     st.rerun()
+
+if __name__ == "__main__":
+    render()

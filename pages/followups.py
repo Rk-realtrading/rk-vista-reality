@@ -159,3 +159,6 @@ def render():
                         "notes": fu_notes.strip()
                     })
                     st.success(f"✅ Follow-up Reminder **{code}** ({c_row['customer_name']} — {fu_date.strftime('%Y-%m-%d')} at {fu_time}) schedule ho gaya hai!")
+
+if __name__ == "__main__":
+    render()

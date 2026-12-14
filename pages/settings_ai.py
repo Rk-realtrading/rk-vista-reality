@@ -161,3 +161,6 @@ def render():
                         f.write(uploaded_db.getbuffer())
                     st.success("✅ Database successfully restore ho gaya hai! Page refresh ho raha hai...")
                     st.rerun()
+
+if __name__ == "__main__":
+    render()

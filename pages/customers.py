@@ -226,3 +226,6 @@ def render():
                         msg += f" Saath hi Requirement **{new_req_code}** bhi save ho gayi hai!"
 
                     st.success(msg)
+
+if __name__ == "__main__":
+    render()

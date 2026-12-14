@@ -141,3 +141,6 @@ def render():
             st.info("Abhi koi activity record nahi hui hai.")
         else:
             st.dataframe(pd.DataFrame(global_events), use_container_width=True, hide_index=True)
+
+if __name__ == "__main__":
+    render()

@@ -212,3 +212,6 @@ def render():
                         "remarks": b_rem.strip()
                     })
                     st.success(f"✅ Broker **{code} - {b_name}** successfully save ho gaye hain!")
+
+if __name__ == "__main__":
+    render()

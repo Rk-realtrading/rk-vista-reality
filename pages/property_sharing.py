@@ -212,3 +212,6 @@ def render():
             sel_s_code = sel_s_opt.split(" | ")[0]
             s_row = filtered_h[filtered_h["share_code"] == sel_s_code].iloc[0]
             st.text_area("Sent Message Content:", value=s_row["message_text"], height=160, disabled=True)
+
+if __name__ == "__main__":
+    render()

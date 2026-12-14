@@ -208,3 +208,6 @@ def render():
                     save_property_media(p_code, "Video", up_videos)
                     save_property_media(p_code, "Brochure", up_docs)
                     st.success(f"✅ Property **{p_code} ({proj_name})** successfully save ho gayi hai!")
+
+if __name__ == "__main__":
+    render()

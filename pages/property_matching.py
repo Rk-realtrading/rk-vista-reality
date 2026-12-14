@@ -119,3 +119,6 @@ def render():
                     "Best Match": top_match
                 })
             st.dataframe(summary_rows, use_container_width=True, hide_index=True)
+
+if __name__ == "__main__":
+    render()

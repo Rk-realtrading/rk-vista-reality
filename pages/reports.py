@@ -149,3 +149,6 @@ def render():
         v1.metric("Total Site Visits", len(visits_df) if visits_df is not None else 0)
         v2.metric("Completed Site Visits", len(visits_df[visits_df["visit_status"] == "Visit Completed"]) if visits_df is not None and not visits_df.empty else 0)
         v3.metric("Total Property Shares Sent", len(share_df) if share_df is not None else 0)
+
+if __name__ == "__main__":
+    render()
