@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 from datetime import datetime, date
 from urllib.parse import quote
 import streamlit as st
@@ -19,6 +20,7 @@ def build_quick_wa_url(phone_raw: str, cust_name: str) -> str:
     return f"https://wa.me/{digits}?text={quote(msg)}"
 
 def render():
+    apply_rk_vista_theme("Follow-Up Tracker", "Today's Due Calls & Pending Reminders")
     tab_board, tab_new = st.tabs(["📅 Today's Follow-ups & Tracker", "➕ Schedule New Follow-up"])
 
     # ==========================================

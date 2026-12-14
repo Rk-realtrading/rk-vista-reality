@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 from datetime import datetime, date, timedelta
 from urllib.parse import quote
 import streamlit as st
@@ -19,6 +20,7 @@ def build_visit_wa_url(phone_raw: str, msg: str) -> str:
     return f"https://wa.me/{digits}?text={quote(msg)}"
 
 def render():
+    apply_rk_vista_theme("Site Visit Scheduler", "Upcoming & Completed Property Visits")
     tab_list, tab_new = st.tabs(["🚗 Site Visits Tracker & Post-Visit Follow-up", "➕ Schedule New Site Visit"])
 
     # ==========================================

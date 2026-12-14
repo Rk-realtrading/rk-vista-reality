@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 from urllib.parse import quote
 import streamlit as st
 from database.db import (
@@ -19,6 +20,7 @@ def build_wa_link(phone_raw: str, message: str) -> str:
     return f"https://wa.me/{digits}?text={quote(message)}"
 
 def render():
+    apply_rk_vista_theme("WhatsApp & Message Templates", "Ready-to-Use Client Communication Scripts")
     tab_use, tab_manage = st.tabs(["⚡ Quick Auto-Fill & Send Template", "📝 Manage & Create Templates"])
 
     templates_df = get_all_templates()

@@ -1,9 +1,11 @@
+from ui_theme import apply_rk_vista_theme
 import streamlit as st
 from database.db import get_all_requirements, get_all_properties
 from services.matching_service import find_matching_properties
 from config import COMPANY_NAME
 
 def render():
+    apply_rk_vista_theme("Smart Property Matching", "AI-Powered Inventory to Client Matcher")
     reqs_df = get_all_requirements()
     props_df = get_all_properties()
 

@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import pandas as pd
 import streamlit as st
 from database.db import (
@@ -9,6 +10,7 @@ from database.db import (
 )
 
 def render():
+    apply_rk_vista_theme("Customer 360° Timeline", "Complete Interaction & Visit Audit Log")
     tab_cust, tab_global = st.tabs(["👤 Customer 360° Activity Timeline", "🌐 Global Recent Activity Log"])
 
     customers_df = get_all_customers()

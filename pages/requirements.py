@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import streamlit as st
 from database.db import (
     get_all_customers,
@@ -9,6 +10,7 @@ from database.db import (
 from pages.add_inventory import format_indian_price
 
 def render():
+    apply_rk_vista_theme("Client Requirements", "Active Buyer & Tenant Search Criteria")
     tab_all, tab_new = st.tabs(["🎯 All Customer Requirements", "➕ Add Requirement to Existing Customer"])
 
     # ==========================================

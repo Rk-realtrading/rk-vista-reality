@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import os
 import shutil
 from datetime import datetime
@@ -19,6 +20,7 @@ from services.ai_assistant_service import (
 from services.matching_service import find_matching_properties
 
 def render():
+    apply_rk_vista_theme("Settings, Backup & AI Assistant", "Database Restore, API Keys & Smart Cleanup")
     tab_ai, tab_backup = st.tabs(["🤖 AI Real Estate Assistant (Phase 11)", "🛡️ Database Backup, Restore & Settings"])
 
     # ==========================================

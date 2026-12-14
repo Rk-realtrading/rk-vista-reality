@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import os
 import streamlit as st
 from database.db import (
@@ -11,6 +12,7 @@ from database.db import (
 from pages.add_inventory import format_indian_price
 
 def render():
+    apply_rk_vista_theme("Property Inventory Vault", "Filter, Smart Duplicate Cleaner & Client Sharing")
     df = get_all_properties()
 
     if df.empty:

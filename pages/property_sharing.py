@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import os
 from urllib.parse import quote
 from datetime import datetime, timedelta
@@ -22,6 +23,7 @@ def build_whatsapp_url(phone_raw: str, message: str) -> str:
     return f"https://wa.me/{digits}?text={encoded_msg}"
 
 def render():
+    apply_rk_vista_theme("Client WhatsApp Sharing", "Generate Clean Brochures & Listing Messages")
     tab_share, tab_history = st.tabs(["📲 Share Properties via WhatsApp", "📜 Property Sharing History"])
 
     # ==========================================

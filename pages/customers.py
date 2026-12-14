@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import streamlit as st
 from database.db import (
     add_customer,
@@ -11,6 +12,7 @@ from database.db import (
 from pages.add_inventory import format_indian_price
 
 def render():
+    apply_rk_vista_theme("Customer & Lead CRM", "Magicbricks, Direct & Referral Buyer Pipeline")
     tab_dir, tab_add = st.tabs(["👥 Customer Directory & Profiles", "➕ Add New Customer & Lead"])
 
     # ==========================================

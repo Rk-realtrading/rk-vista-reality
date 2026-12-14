@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 from datetime import datetime
 import pandas as pd
 import streamlit as st
@@ -11,6 +12,7 @@ from database.db import (
 )
 
 def render():
+    apply_rk_vista_theme("Business & Inventory Analytics", "Sector-wise Stock & Lead Conversion Charts")
     props_df = get_all_properties()
     brokers_df = get_all_brokers()
     cust_df = get_all_customers()

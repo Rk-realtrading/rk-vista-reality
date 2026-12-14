@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import streamlit as st
 from database.db import (
     add_broker,
@@ -10,6 +11,7 @@ from database.db import (
 )
 
 def render():
+    apply_rk_vista_theme("Channel Partners & Brokers", "Associate Network & Commission Directory")
     tab_list, tab_add = st.tabs(["🤝 Broker Directory & Inventory", "➕ Add New Broker"])
 
     # ==========================================

@@ -1,3 +1,4 @@
+from ui_theme import apply_rk_vista_theme
 import pandas as pd
 import streamlit as st
 from database.db import add_property, save_property_media
@@ -20,6 +21,7 @@ def format_indian_price(rupees: float) -> str:
     return f"₹{rupees:,.0f}"
 
 def render():
+    apply_rk_vista_theme("Add & Bulk Import Inventory", "Single Entry & Gemini AI JPG/PDF Extractor")
     tab_smart, tab_manual = st.tabs(["⚡ Smart Import (JPG / PDF / WhatsApp Auto-Feed)", "📝 Manual Property Entry"])
 
     # ==========================================
