@@ -1,6 +1,4 @@
-import sys, os
-if os.getcwd() not in sys.path:
-    sys.path.insert(0, os.getcwd())
+from ui_theme import apply_rk_vista_theme
 import streamlit as st
 from config import COMPANY_NAME, TAGLINE
 from database.db import (
@@ -35,6 +33,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+apply_rk_vista_theme("Executive Dashboard", "Real Estate Inventory, Leads & Daily Operations")
 
 st.sidebar.title(f"🏢 {COMPANY_NAME}")
 st.sidebar.caption(TAGLINE)
