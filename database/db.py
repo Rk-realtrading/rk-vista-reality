@@ -12,6 +12,7 @@ class _TursoCursor:
         self._rows = []
         self.lastrowid = None
         self.rowcount = -1
+        self.description = None
 
     def execute(self, sql, params=None):
         p = list(params) if params is not None else []
@@ -19,6 +20,11 @@ class _TursoCursor:
         self._rows = [tuple(r) for r in rs.rows]
         self.lastrowid = rs.last_insert_rowid
         self.rowcount = rs.rows_affected
+        cols = getattr(rs, "columns", None)
+        if cols:
+            self.description = [(c, None, None, None, None, None, None) for c in cols]
+        else:
+            self.description = None
         return self
 
     def executemany(self, sql, seq_of_params):
