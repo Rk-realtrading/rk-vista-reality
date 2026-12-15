@@ -1,3 +1,69 @@
+import os
+import sqlite3
+import streamlit as st
+try:
+    import libsql_client
+except ImportError:
+    libsql_client = None
+
+class _TursoCursor:
+    def __init__(self, client):
+        self._client = client
+        self._rows = []
+        self.lastrowid = None
+        self.rowcount = -1
+
+    def execute(self, sql, params=None):
+        p = list(params) if params is not None else []
+        rs = self._client.execute(sql, p)
+        self._rows = [tuple(r) for r in rs.rows]
+        self.lastrowid = rs.last_insert_rowid
+        self.rowcount = rs.rows_affected
+        return self
+
+    def executemany(self, sql, seq_of_params):
+        stmts = [libsql_client.Statement(sql, list(p)) for p in seq_of_params]
+        if stmts:
+            self._client.batch(stmts)
+        return self
+
+    def fetchall(self):
+        return self._rows
+
+    def fetchone(self):
+        return self._rows[0] if self._rows else None
+
+    def close(self):
+        pass
+
+class _TursoConnection:
+    def __init__(self, url, token):
+        clean_url = url.replace("libsql://", "https://")
+        self._client = libsql_client.create_client_sync(url=clean_url, auth_token=token)
+        self.row_factory = None
+
+    def cursor(self):
+        return _TursoCursor(self._client)
+
+    def execute(self, sql, params=None):
+        return self.cursor().execute(sql, params)
+
+    def executemany(self, sql, seq_of_params):
+        return self.cursor().executemany(sql, seq_of_params)
+
+    def commit(self):
+        pass
+
+    def close(self):
+        self._client.close()
+
+def _get_turso_conn(fallback_path):
+    url = st.secrets.get("TURSO_DATABASE_URL") if hasattr(st, "secrets") else os.getenv("TURSO_DATABASE_URL")
+    token = st.secrets.get("TURSO_AUTH_TOKEN") if hasattr(st, "secrets") else os.getenv("TURSO_AUTH_TOKEN")
+    if url and token and libsql_client is not None:
+        return _TursoConnection(url, token)
+    return sqlite3.connect(fallback_path, check_same_thread=False)
+
 import sqlite3
 import os
 import shutil
@@ -7,7 +73,7 @@ from config import DB_PATH, COMPANY_NAME
 
 def get_connection():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    conn = _get_turso_conn(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -942,7 +1008,7 @@ def delete_properties_by_codes(property_codes: list[str]) -> int:
     """Deletes properties matching the given list of property_code strings."""
     if not property_codes:
         return 0
-    conn = sqlite3.connect(DB_PATH)
+    conn = _get_turso_conn(DB_PATH)
     cur = conn.cursor()
     placeholders = ",".join(["?"] * len(property_codes))
     cur.execute(f"DELETE FROM properties WHERE property_code IN ({placeholders})", property_codes)

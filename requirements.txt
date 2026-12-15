@@ -3,3 +3,4 @@ pandas
 pymupdf
 pillow
 pytesseract
+libsql-experimental
