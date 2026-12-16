@@ -3,4 +3,5 @@ pandas
 pymupdf
 pillow
 pytesseract
-libsql-client
+libsql-experimental
+gspread
