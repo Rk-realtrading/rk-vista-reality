@@ -1,6 +1,7 @@
 from ui_theme import apply_rk_vista_theme
 import streamlit as st
 from config import COMPANY_NAME, TAGLINE
+from services.sheets_sync import run_two_way_sync
 from database.db import (
     init_db,
     get_property_count,
@@ -67,6 +68,21 @@ if st.sidebar.button("📲 Send Telegram Briefing", use_container_width=True):
         st.sidebar.error(f"⚠️ {msg}")
 
 st.sidebar.success("Status: All 11 Phases + Telegram Ready ✅")
+st.sidebar.markdown("---")
+st.sidebar.subheader("Google Sheet Sync")
+if st.sidebar.button("🔄 Sync Google Sheet Now", use_container_width=True):
+    with st.spinner("Google Sheet aur CRM sync ho rahe hain..."):
+        try:
+            res = run_two_way_sync()
+            if res.get("status") == "ok":
+                st.sidebar.success(
+                    f"Sync Complete! Naye Leads: {res['imported_leads']} | "
+                    f"Customers: {res['total_customers']} | Properties: {res['total_properties']}"
+                )
+            else:
+                st.sidebar.error(res.get("message", "Sync mein error aaya."))
+        except Exception as e:
+            st.sidebar.error(f"Error: {e}")
 
 st.title(selected_menu)
 st.markdown("---")
