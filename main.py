@@ -82,10 +82,9 @@ if st.sidebar.button("🔄 Sync Google Sheet Now", use_container_width=True):
             else:
                 st.sidebar.error(res.get("message", "Sync mein error aaya."))
         except Exception as e:
-            import json
-            raw_json = st.secrets.get("GOOGLE_SERVICE_ACCOUNT_JSON", "{}")
-            email = json.loads(raw_json).get("client_email", "unknown") if isinstance(raw_json, str) else raw_json.get("client_email", "unknown")
-            st.sidebar.error(f"Error: {e} | Email: {email}")
+            detail = getattr(getattr(e, "response", None), "text", str(e))
+            st.sidebar.error(f"Error: {e}")
+            st.sidebar.caption(detail[:400])
 st.title(selected_menu)
 st.markdown("---")
 
