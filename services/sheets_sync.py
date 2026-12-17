@@ -34,77 +34,54 @@ def _get_or_create_worksheet(spreadsheet, title, headers):
 
 
 def run_two_way_sync():
-    sheet_url = st.secrets.get("GOOGLE_SHEET_URL", "")
-    if not sheet_url:
-        return {"status": "error", "message": "GOOGLE_SHEET_URL secrets mein set nahi hai."}
-
     gc = _get_gspread_client()
-    sh = gc.open_by_url("https://docs.google.com/spreadsheets/d/1OeAOQ3jneANM6XA2urD8RI_iAcuO8xNgtwGvFWcH2b4/edit?gid=0#gid=0")
+    sh = gc.open_by_url("https://docs.google.com/spreadsheets/d/1OeAOQ3jneANM6XA2urD8Rl_iAcuO8xNgtwGvFWcH2b4/edit")
     conn = get_connection()
     cur = conn.cursor()
 
-    # 1. Sheet -> CRM (Naye Customers / Leads ko CRM mein lana)
-    cust_headers = ["id", "name", "phone", "email", "customer_type", "budget", "preferred_location", "notes", "source"]
-    ws_cust = _get_or_create_worksheet(sh, "Customers", cust_headers)
-    sheet_customers = ws_cust.get_all_records()
-
+    # 1. Customers टेबल के असली कॉलम अपने-आप निकालना
     cur.execute("PRAGMA table_info(customers)")
-    cols = [c[1] for c in cur.fetchall()]
-    phone_col = next((c for c in cols if c.lower() in ("phone", "mobile", "phone_number", "contact", "mobile_number")), None)
-    if not phone_col:
-        return {"status": "error", "message": f"customers table columns: {cols}"}
-    cur.execute(f"SELECT {phone_col} FROM customers")
-    existing_phones = {_clean_indian_phone(row[0]) for row in cur.fetchall() if row[0]}
+    cust_headers = [c[1] for c in cur.fetchall()]
+    ws_cust = _get_or_create_worksheet(sh, "Customers", cust_headers)
+
+    phone_col = next((c for c in cust_headers if c.lower() in ("phone", "mobile", "phone_number", "contact", "mobile_number")), None)
+    name_col = next((c for c in cust_headers if c.lower() in ("name", "customer_name", "full_name", "client_name")), None)
 
     imported_count = 0
-    for row in sheet_customers:
-        name = str(row.get("name", "")).strip()
-        phone = _clean_indian_phone(row.get("phone", ""))
-        if not name or not phone or phone in existing_phones:
-            continue
-        cur.execute(
-            """
-            INSERT INTO customers (name, phone, email, customer_type, budget, preferred_location, notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                name,
-                phone,
-                str(row.get("email", "")).strip(),
-                str(row.get("customer_type", "Buyer")).strip() or "Buyer",
-                str(row.get("budget", "")).strip(),
-                str(row.get("preferred_location", "")).strip(),
-                str(row.get("notes", "Synced from Google Sheet")).strip(),
-            ),
-        )
-        existing_phones.add(phone)
-        imported_count += 1
-    conn.commit()
+    if phone_col and name_col:
+        sheet_customers = ws_cust.get_all_records()
+        cur.execute(f"SELECT {phone_col} FROM customers")
+        existing_phones = {_clean_indian_phone(row[0]) for row in cur.fetchall() if row[0]}
 
-    # 2. CRM -> Sheet (Customers update karna)
-    cur.execute("SELECT id, name, phone, email, customer_type, budget, preferred_location, notes FROM customers ORDER BY id DESC")
+        for row in sheet_customers:
+            name = str(row.get(name_col, row.get("name", ""))).strip()
+            phone = _clean_indian_phone(row.get(phone_col, row.get("phone", "")))
+            if not name or not phone or phone in existing_phones:
+                continue
+            insert_cols = [c for c in cust_headers if c.lower() != "id" and c in row and str(row[c]).strip() != ""]
+            if not insert_cols:
+                continue
+            placeholders = ", ".join(["?"] * len(insert_cols))
+            col_names = ", ".join(insert_cols)
+            values = [phone if c == phone_col else str(row[c]).strip() for c in insert_cols]
+            cur.execute(f"INSERT INTO customers ({col_names}) VALUES ({placeholders})", values)
+            existing_phones.add(phone)
+            imported_count += 1
+        conn.commit()
+
+    # 2. CRM Customers -> Google Sheet
+    cur.execute("SELECT * FROM customers")
     db_customers = cur.fetchall()
-    cust_rows = [cust_headers]
-    for r in db_customers:
-        cust_rows.append([
-            r[0],
-            r[1] or "",
-            _clean_indian_phone(r[2]),
-            r[3] or "",
-            r[4] or "",
-            r[5] or "",
-            r[6] or "",
-            r[7] or "",
-            "CRM",
-        ])
+    cust_rows = [cust_headers] + [["" if v is None else str(v) for v in r] for r in db_customers]
     ws_cust.clear()
     ws_cust.update("A1", cust_rows)
 
-    # 3. CRM -> Sheet (Inventory / Properties update karna)
-    cur.execute("SELECT * FROM properties ORDER BY id DESC")
-    prop_rows_raw = cur.fetchall()
-    prop_headers = [d[0] for d in cur.description] if cur.description else ["id", "title", "location", "price", "status"]
+    # 3. Properties/Inventory टेबल के असली कॉलम अपने-आप निकालना -> Google Sheet
+    cur.execute("PRAGMA table_info(properties)")
+    prop_headers = [c[1] for c in cur.fetchall()]
     ws_inv = _get_or_create_worksheet(sh, "Inventory", prop_headers)
+    cur.execute("SELECT * FROM properties")
+    prop_rows_raw = cur.fetchall()
     inv_rows = [prop_headers] + [["" if v is None else str(v) for v in r] for r in prop_rows_raw]
     ws_inv.clear()
     ws_inv.update("A1", inv_rows)
