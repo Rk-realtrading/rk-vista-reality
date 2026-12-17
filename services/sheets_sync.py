@@ -39,8 +39,7 @@ def run_two_way_sync():
         return {"status": "error", "message": "GOOGLE_SHEET_URL secrets mein set nahi hai."}
 
     gc = _get_gspread_client()
-    sheet_id = "1OeAOQ3jneANM6XA2urD8Rl_iAcuO8xNgtwGvFWcH2b4"
-    sh = gc.open_by_key(sheet_id)
+    sh = gc.open_by_url("https://docs.google.com/spreadsheets/d/1OeAOQ3jneANM6XA2urD8RI_iAcuO8xNgtwGvFWcH2b4/edit?gid=0#gid=0")
     conn = get_connection()
     cur = conn.cursor()
 
