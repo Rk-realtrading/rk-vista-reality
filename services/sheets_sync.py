@@ -48,7 +48,12 @@ def run_two_way_sync():
     ws_cust = _get_or_create_worksheet(sh, "Customers", cust_headers)
     sheet_customers = ws_cust.get_all_records()
 
-    cur.execute("SELECT phone FROM customers")
+    cur.execute("PRAGMA table_info(customers)")
+    cols = [c[1] for c in cur.fetchall()]
+    phone_col = next((c for c in cols if c.lower() in ("phone", "mobile", "phone_number", "contact", "mobile_number")), None)
+    if not phone_col:
+        return {"status": "error", "message": f"customers table columns: {cols}"}
+    cur.execute(f"SELECT {phone_col} FROM customers")
     existing_phones = {_clean_indian_phone(row[0]) for row in cur.fetchall() if row[0]}
 
     imported_count = 0
