@@ -82,9 +82,9 @@ if st.sidebar.button("🔄 Sync Google Sheet Now", use_container_width=True):
             else:
                 st.sidebar.error(res.get("message", "Sync mein error aaya."))
         except Exception as e:
-            detail = getattr(getattr(e, "response", None), "text", str(e))
+            import traceback
             st.sidebar.error(f"Error: {e}")
-            st.sidebar.caption(detail[:400])
+            st.sidebar.code(traceback.format_exc())
 st.title(selected_menu)
 st.markdown("---")
 
