@@ -138,3 +138,16 @@ def apply_rk_vista_theme(page_title=None, page_subtitle=None):
             <div class="rk-badge-gold">Noida • Gr. Noida</div>
         </div>
         """, unsafe_allow_html=True)
+        st.markdown(
+    """
+    <style>
+    [data-testid="stSidebar"] [data-testid="stAlert"] p,
+    [data-testid="stSidebar"] [data-testid="stAlert"] span,
+    [data-testid="stSidebar"] [data-testid="stAlert"] div {
+        color: #111827 !important;
+        font-weight: 600 !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
