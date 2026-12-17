@@ -147,6 +147,35 @@ def apply_rk_vista_theme(page_title=None, page_subtitle=None):
         color: #111827 !important;
         font-weight: 600 !important;
     }
+    /* Fix white-on-white labels in Mobile Dark Mode */
+div[data-testid="stWidgetLabel"] p,
+div[data-testid="stWidgetLabel"] label,
+div[data-testid="stFileUploader"] label,
+div[data-testid="stSelectbox"] label,
+div[data-testid="stTextInput"] label,
+div[data-testid="stTextArea"] label {
+    color: #111827 !important;
+    font-weight: 600 !important;
+}
+
+/* Fix unselected Tabs text color */
+button[data-baseweb="tab"] p,
+button[data-baseweb="tab"] span {
+    color: #1F2937 !important;
+    font-weight: 600 !important;
+}
+
+/* Keep selected Tab text white on green background */
+button[data-baseweb="tab"][aria-selected="true"] p,
+button[data-baseweb="tab"][aria-selected="true"] span {
+    color: #FFFFFF !important;
+}
+
+/* Fix File Uploader button text visibility */
+div[data-testid="stFileUploaderDropzone"] button {
+    color: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+}
     </style>
     """,
     unsafe_allow_html=True,
